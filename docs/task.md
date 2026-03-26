@@ -1,0 +1,21 @@
+# Building PathPilot AI Backend
+
+- [/] Planning Architecture
+  - [x] Scan repository
+  - [x] Identify dependencies
+  - [x] Create implementation plan
+  - [ ] Get user approval
+- [/] Setup Boilerplate (EXECUTION)
+  - [x] Initialize Next.js 14 project
+  - [x] Install missing dependencies (OpenAI, Supabase)
+  - [ ] Set up `.env.local` and `.gitignore`
+- [ ] Implement Memory Layer
+  - [ ] Setup database client
+- [ ] Implement API Route
+  - [ ] Create `/api/generate-roadmap` route
+  - [ ] Implement GPT prompt and Chain-of-Thought
+  - [ ] Implement error handling and retry logic
+- [ ] Implement Scout Agent
+  - [ ] Setup Browser Sub-Agent logic to fetch YouTube/Leetcode links
+- [ ] Verification
+  - [ ] Test endpoint using internal browser
