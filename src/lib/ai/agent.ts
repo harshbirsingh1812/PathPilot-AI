@@ -27,7 +27,7 @@ export async function generateRoadmap(goal: string, current_skills: string[], ti
   
   // Configure Gemini 1.5 Flash with the required responseMimeType for strict JSON
   const model = genAI.getGenerativeModel({ 
-    model: 'gemini-2.0-flash',
+    model: 'gemini-flash-latest',
     systemInstruction: SYSTEM_PROMPT,
     generationConfig: {
       responseMimeType: 'application/json',

@@ -17,7 +17,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const { goal, current_skills, timeline } = parseResult.data;
+    const { goal, current_skills, timeline, user_id } = parseResult.data;
 
     // 2. AI Generation Layer with Self-Healing Retry
     const baseRoadmap = await generateRoadmap(goal, current_skills, timeline);
@@ -28,6 +28,7 @@ export async function POST(request: Request) {
     // 4. Memory Layer (Persistent Storage)
     try {
       const { error } = await supabase.from('roadmaps').insert([{
+        user_id: user_id || '00000000-0000-0000-0000-000000000000',
         goal,
         skills: current_skills,
         timeline,

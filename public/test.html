@@ -17,7 +17,7 @@
     <script>
         document.getElementById('testBtn').addEventListener('click', async () => {
             const output = document.getElementById('output');
-            output.textContent = 'Calling OpenAI (gpt-4o) and generating roadmap... (this may take 10-15 seconds)';
+            output.textContent = 'Calling Gemini Agent and generating roadmap... (this may take 10-15 seconds)';
             try {
                 const res = await fetch('/api/generate-roadmap', {
                     method: 'POST',
