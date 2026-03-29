@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PathPilot API Test</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; background: #0070f3; color: white; border: none; border-radius: 5px;}
+        pre { background: #1a1a1a; color: #00ff00; padding: 15px; border-radius: 5px; overflow-x: auto;}
+    </style>
+</head>
+<body>
+    <h1>API Verification Test</h1>
+    <p>Mock Request Payload: <code>{ "goal": "Learn modern Next.js 14 with TypeScript", "current_skills": ["React", "JavaScript"], "timeline": "3 weeks" }</code></p>
+    <button id="testBtn">Test Generate Roadmap API</button>
+    <pre id="output">Output will appear here...</pre>
+
+    <script>
+        document.getElementById('testBtn').addEventListener('click', async () => {
+            const output = document.getElementById('output');
+            output.textContent = 'Calling Gemini Agent and generating roadmap... (this may take 10-15 seconds)';
+            try {
+                const res = await fetch('/api/generate-roadmap', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        goal: "Learn modern Next.js 14 with TypeScript", 
+                        current_skills: ["React", "JavaScript"], 
+                        timeline: "3 weeks" 
+                    })
+                });
+                const data = await res.json();
+                output.textContent = JSON.stringify(data, null, 2);
+            } catch (err) {
+                output.textContent = 'Error: ' + err.message;
+            }
+        });
+    </script>
+</body>
+</html>
